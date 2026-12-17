@@ -223,10 +223,11 @@ test('README passes strict HTTPS URL allowlist checks', async () => {
   assert.ok(readme.includes('https://docs.beatapi.io/api-reference/image-api/muse-image-2'));
   const allowedHosts = new Set([
     'beatapi.io',
+  'www.youtube.com',
     'docs.beatapi.io',
     'cdn.beatapi.io',
     'api.beatapi.io',
-    'github.com', 'www.youtube.com',
+    'github.com',
     'www.npmjs.com',
     'registry.npmjs.org',
     'nodejs.org',
@@ -237,7 +238,7 @@ test('README passes strict HTTPS URL allowlist checks', async () => {
     const cleaned = raw.replace(/[.,;:]+$/, '');
     const parsed = new URL(cleaned);
     assert.ok(allowedHosts.has(parsed.hostname), `Non-allowlisted host "${parsed.hostname}" in ${cleaned}`);
-    if (parsed.hostname === 'github.com', 'www.youtube.com') {
+    if (parsed.hostname === 'github.com') {
       assert.ok(parsed.pathname.startsWith('/BeatAPI/'), `github.com URL must be under /BeatAPI/: ${cleaned}`);
     }
   }
