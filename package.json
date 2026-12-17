@@ -40,7 +40,7 @@
     "type": "git",
     "url": "https://github.com/BeatAPI/n8n-nodes-muse-video-2.git"
   },
-  "homepage": "https://docs.beatapi.io/api-reference/video-api/muse-video-2",
+  "homepage": "https://beatapi.io/muse-video-2-api",
   "publishConfig": {
     "access": "public"
   }
