@@ -1,0 +1,104 @@
+{
+  "name": "BeatAPI Muse Video 2 — Text-to-Video + 8s Poll Loop",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [160, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.beatapi.io/v1/videos/tasks",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.BEATAPI_API_KEY}}" },
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "Idempotency-Key", "value": "=muse-video-{{$execution.id}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"model\": \"muse-video-2\",\n  \"prompt\": \"A red vintage tram climbs a steep hillside street at sunrise, camera tracks alongside, bells ringing and seagulls calling\",\n  \"duration\": 10,\n  \"aspect_ratio\": \"16:9\"\n}",
+        "options": { "timeout": 60000 }
+      },
+      "id": "create-video-task",
+      "name": "Create Muse Video 2 Task ($0.01/s)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [400, 300]
+    },
+    {
+      "parameters": {
+        "amount": 8,
+        "unit": "seconds"
+      },
+      "id": "wait-video",
+      "name": "Wait 8s (poll_after_seconds)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [640, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.beatapi.io/v1/tasks/{{$json.data.id}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.BEATAPI_API_KEY}}" }
+          ]
+        },
+        "options": { "timeout": 30000 }
+      },
+      "id": "poll-video-task",
+      "name": "Poll GET /v1/tasks/{id}",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [880, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "is-terminal",
+              "leftValue": "={{ $json.data.status }}",
+              "rightValue": "succeeded|failed",
+              "operator": { "type": "string", "operation": "regex" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "check-terminal",
+      "name": "Is Task Finished?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1120, 300]
+    }
+  ],
+  "connections": {
+    "When clicking Execute": {
+      "main": [[{ "node": "Create Muse Video 2 Task ($0.01/s)", "type": "main", "index": 0 }]]
+    },
+    "Create Muse Video 2 Task ($0.01/s)": {
+      "main": [[{ "node": "Wait 8s (poll_after_seconds)", "type": "main", "index": 0 }]]
+    },
+    "Wait 8s (poll_after_seconds)": {
+      "main": [[{ "node": "Poll GET /v1/tasks/{id}", "type": "main", "index": 0 }]]
+    },
+    "Poll GET /v1/tasks/{id}": {
+      "main": [[{ "node": "Is Task Finished?", "type": "main", "index": 0 }]]
+    },
+    "Is Task Finished?": {
+      "main": [[], [{ "node": "Wait 8s (poll_after_seconds)", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

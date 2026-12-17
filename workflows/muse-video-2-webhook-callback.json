@@ -1,0 +1,142 @@
+{
+  "name": "BeatAPI Muse Video 2 — Async Submit + Signed Webhook Callback",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Submit Video Job",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [160, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "callback-is-public-https",
+              "leftValue": "={{ ($env.N8N_BEATAPI_CALLBACK_URL || '').trim() }}",
+              "rightValue": "^https:\\/\\/(?!(?:localhost|localhost\\.localdomain|[A-Za-z0-9.-]+\\.local|127\\.|10\\.|0\\.|169\\.254\\.|192\\.168\\.|172\\.(?:1[6-9]|2\\d|3[0-1])\\.|\\[?::1\\]?)(?:[:\\/?#]|$))(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,63}(?::(?:[1-9]\\d{0,3}|[1-5]\\d{4}|6[0-4]\\d{3}|65[0-4]\\d{2}|655[0-2]\\d|6553[0-5]))?(?:[\\/?#].*)?$",
+              "operator": { "type": "string", "operation": "regex" }
+            },
+            {
+              "id": "callback-max-length",
+              "leftValue": "={{ ($env.N8N_BEATAPI_CALLBACK_URL || '').trim().length }}",
+              "rightValue": 2048,
+              "operator": { "type": "number", "operation": "lte" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "validate-callback-url",
+      "name": "Validate Public HTTPS callback_url",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [400, 200]
+    },
+    {
+      "parameters": {
+        "errorMessage": "Set env N8N_BEATAPI_CALLBACK_URL to a valid public https:// webhook URL (<=2048 chars) before submitting a callback job."
+      },
+      "id": "stop-invalid-callback",
+      "name": "Stop and Error (Invalid callback_url)",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [680, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.beatapi.io/v1/videos/tasks",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.BEATAPI_API_KEY}}" },
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "Idempotency-Key", "value": "=muse-webhook-{{$execution.id}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'muse-video-2', prompt: 'The singer from the second image holds the bottle from the first image on a neon stage, slow push-in, warm spotlights and live crowd ambience', reference_images: ['https://cdn.beatapi.io/samples/smart-bottle.png', 'https://cdn.beatapi.io/samples/neon-singer.png'], duration: 15, aspect_ratio: '16:9', callback_url: $env.N8N_BEATAPI_CALLBACK_URL.trim() }) }}",
+        "options": { "timeout": 60000 }
+      },
+      "id": "create-with-callback",
+      "name": "POST /v1/videos/tasks (with callback_url)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 140]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "beatapi-muse-2-callback",
+        "responseMode": "onReceived",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "id": "webhook-receiver",
+      "name": "Receive BeatAPI Webhook (task.succeeded / task.failed)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [160, 480]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "event-succeeded",
+              "leftValue": "={{ $json.body.event || $json.event }}",
+              "rightValue": "task.succeeded",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "route-callback",
+      "name": "Succeeded Event?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [460, 480]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "vid-url", "name": "video_url", "value": "={{ $json.body.data.output.url }}", "type": "string" },
+            { "id": "charged", "name": "credits_charged_usd", "value": "={{ $json.body.data.usage.credits_charged }}", "type": "number" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "extract-result",
+      "name": "Extract Output URL & Usage",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [740, 440]
+    }
+  ],
+  "connections": {
+    "Submit Video Job": {
+      "main": [[{ "node": "Validate Public HTTPS callback_url", "type": "main", "index": 0 }]]
+    },
+    "Validate Public HTTPS callback_url": {
+      "main": [
+        [{ "node": "POST /v1/videos/tasks (with callback_url)", "type": "main", "index": 0 }],
+        [{ "node": "Stop and Error (Invalid callback_url)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Receive BeatAPI Webhook (task.succeeded / task.failed)": {
+      "main": [[{ "node": "Succeeded Event?", "type": "main", "index": 0 }]]
+    },
+    "Succeeded Event?": {
+      "main": [[{ "node": "Extract Output URL & Usage", "type": "main", "index": 0 }], []]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

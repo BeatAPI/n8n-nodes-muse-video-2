@@ -1,0 +1,47 @@
+{
+  "name": "@beatapi/n8n-nodes-muse-video-2",
+  "version": "0.1.0",
+  "description": "Muse Video 2 ($0.01/s, 87.5% off) & Muse Image 2 ($0.008/img) n8n community node and zero-install native HTTP workflows via BeatAPI.",
+  "license": "MIT",
+  "author": "BeatAPI",
+  "keywords": [
+    "n8n-community-node-package",
+    "muse-video-2",
+    "muse-image-2",
+    "beatapi"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "workflows",
+    "assets/readme-hero.webp"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/BeatApiApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/MuseVideo2/MuseVideo2.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "~5.8.3",
+    "n8n-workflow": "^1.82.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BeatAPI/n8n-nodes-muse-video-2.git"
+  },
+  "homepage": "https://docs.beatapi.io/api-reference/video-api/muse-video-2",
+  "publishConfig": {
+    "access": "public"
+  }
+}
