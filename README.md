@@ -1,5 +1,7 @@
 ![Muse Video 2 & Muse Image 2 n8n Community Node](./assets/readme-hero.webp)
 
+**Watch Walkthrough (YouTube):** [Muse Video 2 API + Muse Image 2 API: Pricing & Live Test](https://www.youtube.com/watch?v=2aDvG3wCizQ) (`00:00` Live Test · `00:35` Image 2 Prompts · `01:12` `reference_images` JSON · `03:00` Pricing & Retries)
+
 # @beatapi/n8n-nodes-muse-video-2
 
 Official **n8n community node** and **3 zero-install native HTTP workflow JSONs** for Meta's **Muse Video 2** (`$0.01/sec`, **87.5% off / 8x cheaper** than Meta's `$0.08/sec` official API rate) and **Muse Image 2** (`$0.008/image` flat) via BeatAPI.
