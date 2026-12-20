@@ -2,6 +2,8 @@
 
 **Watch Walkthrough (YouTube):** [Muse Video 2 API + Muse Image 2 API: Pricing & Live Test](https://www.youtube.com/watch?v=2aDvG3wCizQ) · [Muse Image 2 API: $0.008 Pricing, Text & 10-Image Edit Live Test](https://www.youtube.com/watch?v=APan4yUcGqQ) (`00:00` Live Test · `00:35` Image 2 Prompts · `01:12` `reference_images` JSON · `03:00` Pricing & Retries)
 
+**Watch Budget & Pricing Test (YouTube):** [Muse Video 2 API Pricing: 125 Clips for $10? Real Costs at $0.01/s](https://www.youtube.com/watch?v=l9SFnLskI_A) · [Muse Video 2 API — 125 роликов за 833,20 ₽? (RU)](https://www.youtube.com/watch?v=Ugxzk2jEmuI)
+
 # @beatapi/n8n-nodes-muse-video-2
 
 Official **n8n community node** and **3 zero-install native HTTP workflow JSONs** for Meta's **Muse Video 2** (`$0.01/sec`, **87.5% off / 8x cheaper** than Meta's `$0.08/sec` official API rate) and **Muse Image 2** (`$0.008/image` flat) via BeatAPI.
