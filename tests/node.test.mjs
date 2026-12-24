@@ -219,8 +219,8 @@ test('chain workflow routes failed tasks to Stop and Error with retry limits, an
 test('README passes strict HTTPS URL allowlist checks', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes('./assets/readme-hero.webp'));
-  assert.ok(readme.includes('https://docs.beatapi.io/api-reference/video-api/muse-video-2'));
-  assert.ok(readme.includes('https://docs.beatapi.io/api-reference/image-api/muse-image-2'));
+  assert.ok(readme.includes('https://beatapi.io/docs/api-reference/video-api/muse-video-2'));
+  assert.ok(readme.includes('https://beatapi.io/docs/api-reference/image-api/muse-image-2'));
   assertReadmeLinks(readme);
 });
 
