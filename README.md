@@ -16,8 +16,8 @@ Official **n8n community node** and **3 zero-install native HTTP workflow JSONs*
 
 - **Muse Video 2 API**: [beatapi.io/muse-video-2-api](https://beatapi.io/muse-video-2-api?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-muse-video-2)
 - **Muse Image 2 API**: [beatapi.io/muse-image-2-api](https://beatapi.io/muse-image-2-api?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-muse-video-2)
-- **Muse Video 2 API Docs**: [docs.beatapi.io/api-reference/video-api/muse-video-2](https://beatapi.io/docs/api-reference/video-api/muse-video-2)
-- **Muse Image 2 API Docs**: [docs.beatapi.io/api-reference/image-api/muse-image-2](https://beatapi.io/docs/api-reference/image-api/muse-image-2)
+- **Muse Video 2 API Docs**: [beatapi.io/docs/api-reference/video-api/muse-video-2](https://beatapi.io/docs/api-reference/video-api/muse-video-2)
+- **Muse Image 2 API Docs**: [beatapi.io/docs/api-reference/image-api/muse-image-2](https://beatapi.io/docs/api-reference/image-api/muse-image-2)
 - **Live Pricing**: [beatapi.io/pricing](https://beatapi.io/pricing)
 - **API Keys & Dashboard**: [beatapi.io/dashboard](https://beatapi.io/dashboard)
 
