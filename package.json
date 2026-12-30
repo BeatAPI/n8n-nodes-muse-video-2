@@ -1,14 +1,16 @@
 {
   "name": "@beatapi/n8n-nodes-muse-video-2",
   "version": "0.1.1",
-  "description": "Muse Video 2 ($0.01/s, 87.5% off) & Muse Image 2 ($0.008/img) n8n community node and zero-install native HTTP workflows via BeatAPI.",
+  "description": "Muse Video 2 and Muse Image 2 n8n community node with three native HTTP workflows.",
   "license": "MIT",
   "author": "BeatAPI",
   "keywords": [
     "n8n-community-node-package",
     "muse-video-2",
     "muse-image-2",
-    "beatapi"
+    "beatapi",
+    "image-to-video",
+    "n8n"
   ],
   "engines": {
     "node": ">=22"
