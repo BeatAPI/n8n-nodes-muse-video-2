@@ -1,6 +1,6 @@
 {
   "name": "@beatapi/n8n-nodes-muse-video-2",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Muse Video 2 and Muse Image 2 n8n community node with three native HTTP workflows.",
   "license": "MIT",
   "author": "BeatAPI",
